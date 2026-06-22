@@ -27,19 +27,38 @@ export default function HomePage() {
         </div>
       </nav>
 
-      {/* ─────── HERO ─────── */}
-      <section className="relative bg-white overflow-hidden">
+      {/* ─────── HERO (full viewport) ─────── */}
+      <section className="relative bg-white overflow-hidden min-h-screen flex items-center">
+        {/* Ambient depth layers */}
         <div className="absolute inset-0 pointer-events-none select-none">
+          {/* Primary glow */}
           <div
-            className="absolute top-[-30%] right-[-10%] w-[55%] h-[70%] rounded-full opacity-[0.04]"
+            className="absolute top-[-20%] left-[-5%] w-[50%] h-[60%] rounded-full opacity-[0.05]"
             style={{
               background:
-                "radial-gradient(ellipse, rgba(27,27,58,1) 0%, transparent 70%)",
+                "radial-gradient(ellipse, rgba(27,27,58,0.8) 0%, transparent 70%)",
+            }}
+          />
+          {/* Accent glow */}
+          <div
+            className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[50%] rounded-full opacity-[0.04]"
+            style={{
+              background:
+                "radial-gradient(ellipse, rgba(200,145,62,0.6) 0%, transparent 70%)",
+            }}
+          />
+          {/* Subtle grid pattern */}
+          <div
+            className="absolute inset-0 opacity-[0.02]"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(27,27,58,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(27,27,58,0.1) 1px, transparent 1px)",
+              backgroundSize: "80px 80px",
             }}
           />
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-20 pb-24">
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-20">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 max-w-xl">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight" style={{ color: "var(--color-primary)" }}>
