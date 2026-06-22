@@ -50,14 +50,17 @@ export default function HomePage() {
             {/* Left */}
             <div className="lg:col-span-6 max-w-xl">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-none text-zinc-900">
-                Get paid by anyone,{" "}
-                <span className="text-emerald-600">from anywhere.</span>
+                Building a business{" "}
+                <span className="text-zinc-400">is hard.</span>
+                <br />
+                Getting paid{" "}
+                <span className="text-emerald-600">shouldn't be.</span>
               </h1>
 
-              <p className="mt-6 text-base md:text-lg text-zinc-500 leading-relaxed max-w-[45ch]">
-                Route helps Zimbabwean businesses accept payments from customers
-                near and far. Settle in EcoCash, bank transfer, or USD — however
-                works for you.
+              <p className="mt-6 text-base md:text-lg text-zinc-500 leading-relaxed max-w-[50ch]">
+                Route helps African businesses accept payments from anyone, anywhere.
+                Settle in EcoCash, bank transfer, or USD — however works for you.
+                You focus on your business. We make sure you get paid.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -65,7 +68,7 @@ export default function HomePage() {
                   href="/signup"
                   className="inline-flex items-center px-6 py-3 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all active:scale-[0.97] shadow-lg shadow-emerald-600/15"
                 >
-                  Start accepting payments
+                  Get started for free
                   <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
@@ -126,7 +129,7 @@ export default function HomePage() {
       <section className="bg-zinc-50 border-y border-zinc-100">
         <div className="max-w-6xl mx-auto px-6 py-12">
           <p className="text-[11px] text-zinc-400 text-center uppercase tracking-[0.18em] font-medium mb-6">
-            Trusted by businesses across Zimbabwe
+            Trusted by African businesses
           </p>
           <div className="flex flex-wrap justify-center gap-x-14 gap-y-4 items-center text-zinc-400">
             <span className="text-sm font-semibold">Shoppy</span>
@@ -146,7 +149,7 @@ export default function HomePage() {
             </p>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-tight">
               Getting paid is as simple as<br />
-              <span className="text-emerald-600">sending a link.</span>
+              <span className="text-emerald-600">sending a payment link.</span>
             </h2>
             <p className="mt-4 text-zinc-500 leading-relaxed text-base max-w-lg">
               No complicated setup. No month-long integrations. Create an invoice,
@@ -185,8 +188,8 @@ export default function HomePage() {
               Why Route
             </p>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-tight">
-              Built for the way Zimbabwe<br />
-              does business.
+              You focus on your business.<br />
+              We handle the payments.
             </h2>
           </div>
 
@@ -247,7 +250,7 @@ export default function HomePage() {
       <footer className="border-t border-zinc-100 bg-zinc-50 py-10">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <span className="text-sm text-zinc-400">
-            Route — Payment gateway for Zimbabwe.
+            Route — Payments for African businesses.
           </span>
           <div className="flex items-center gap-6">
             <Link href="/signup" className="text-xs text-zinc-400 hover:text-zinc-600 transition-colors">
