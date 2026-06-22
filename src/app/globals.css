@@ -6,6 +6,9 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
+}
+
+:root {
   --color-primary: #1b1b3a;
   --color-primary-dark: #12122a;
   --color-primary-light: #2d2d5a;
