@@ -49,12 +49,10 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             {/* Left */}
             <div className="lg:col-span-6 max-w-xl">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-none text-zinc-900">
-                Building a business{" "}
-                <span className="text-zinc-400">is hard.</span>
-                <br />
-                Getting paid{" "}
-                <span className="text-emerald-600">shouldn't be.</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-zinc-900">
+                Run your business.{" "}
+                <span className="text-emerald-600">We'll handle
+                the payments.</span>
               </h1>
 
               <p className="mt-6 text-base md:text-lg text-zinc-500 leading-relaxed max-w-[50ch]">
