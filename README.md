@@ -1,36 +1,150 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <br>
+  <strong>Route</strong>
+  <br>
+  <em>Payments for African businesses.</em>
+</p>
 
-## Getting Started
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#built-with">Built with</a> •
+  <a href="#getting-started">Getting started</a> •
+  <a href="#api">API</a> •
+  <a href="#design">Design</a>
+</p>
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Route helps African businesses accept payments from anyone, anywhere. Create an invoice, share a link, get settled in EcoCash, bank transfer, or USD.
+
+You focus on your business. We handle the payments.
+
+---
+
+## Features
+
+- **Invoice-based payments** — Create invoices and share payment links. Customers pay in minutes, no account needed.
+- **Multiple settlement options** — Get paid via EcoCash, bank transfer, or USD wallet. However works for you.
+- **Developer API** — REST API with simple API key auth. Create invoices, check status, build custom integrations.
+- **Merchant dashboard** — Real-time stats, invoice management, payment tracking.
+- **Hosted checkout** — Clean, branded payment page for your customers.
+- **SI 99 compliant** — Built within Zimbabwe's VASP regulatory framework.
+
+## Built with
+
+| | |
+|---|---|
+| **Framework** | Next.js 15 (App Router) |
+| **Language** | TypeScript |
+| **Styling** | Tailwind CSS v4 + Inter |
+| **Database** | PostgreSQL (Prisma ORM) |
+| **Payments** | x402 protocol (Polygon USDT) |
+| **Auth** | API key-based |
+
+## Color palette
+
+```
+Primary  #1b1b3a  Deep indigo
+Accent   #c8913e  Warm gold
+Surface  #f5f5fa  Purple-tinted light
+Border   #e2e2ec  Subtle gray
+Muted    #8b8ca7  Soft purple-gray
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Clone
+git clone https://github.com/renegadec/route.git
+cd route
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Install
+npm install
 
-## Learn More
+# Set up your database
+cp .env.example .env.local
+# Edit DATABASE_URL and auth credentials
 
-To learn more about Next.js, take a look at the following resources:
+# Run migrations
+npx prisma migrate dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── page.tsx              # Landing page
+│   ├── signup/               # Merchant registration
+│   ├── signin/               # Sign in
+│   ├── dashboard/
+│   │   ├── page.tsx          # Stats overview
+│   │   ├── invoices/         # Invoice list
+│   │   └── settings/         # API key config + docs
+│   ├── checkout/[id]/        # Customer payment page
+│   └── api/
+│       ├── merchants/        # POST /api/merchants
+│       ├── invoices/         # GET/POST /api/invoices
+│       ├── dashboard/        # GET /api/dashboard/stats
+│       └── x402/             # POST /api/x402, /api/x402/settle
+├── lib/
+│   ├── prisma.ts
+│   ├── api-keys.ts
+│   └── x402.ts
+└── prisma/
+    └── schema.prisma
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## API
+
+All endpoints require an API key in the `Authorization: Bearer ***` header.
+
+```bash
+# Create an invoice
+curl -X POST https://route.co.zw/api/invoices \
+  -H "Authorization: Bearer route_***" \
+  -H "Content-Type: application/json" \
+  -d '{"amount": 20.00, "description": "Consulting fee"}'
+
+# Response
+{
+  "invoice": {
+    "id": "inv_abc123",
+    "amount": 20.00,
+    "status": "pending",
+    "checkoutUrl": "https://route.co.zw/checkout/inv_abc123"
+  }
+}
+```
+
+```bash
+# List invoices
+curl https://route.co.zw/api/invoices \
+  -H "Authorization: Bearer route_***"
+
+# Get invoice status
+curl https://route.co.zw/api/invoices/inv_abc123 \
+  -H "Authorization: Bearer route_***"
+```
+
+## Design
+
+Route's UI is inspired by:
+
+- **Mercury** — Clean B2B fintech design, deep indigo palette, premium whitespace
+- **Stripe** — Ambient depth effects, developer-first clarity
+- **Paystack** — African fintech execution, approachable tone
+- **Plaid** — Product catalog layout, API infrastructure presentation
+
+Font: Inter. Accent colors: deep indigo with warm gold highlights.
+
+---
+
+<p align="center">
+  <sub>Built for African businesses.</sub>
+</p>
