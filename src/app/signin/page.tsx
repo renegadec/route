@@ -20,7 +20,6 @@ export default function SigninPage() {
       return;
     }
 
-    // Verify the key by trying to fetch stats
     try {
       const res = await fetch("/api/dashboard/stats", {
         headers: { Authorization: `Bearer ${key}` },
@@ -34,7 +33,6 @@ export default function SigninPage() {
         throw new Error("Could not verify key");
       }
 
-      // Save and redirect
       localStorage.setItem("route_api_key", key);
       window.location.href = "/dashboard";
     } catch (err: unknown) {
@@ -45,23 +43,23 @@ export default function SigninPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-zinc-50 flex items-center justify-center px-4">
       <div className="max-w-sm w-full">
         <div className="text-center mb-8">
-          <Link href="/" className="text-lg font-semibold tracking-tight text-white">
+          <Link href="/" className="text-lg font-semibold tracking-tight text-zinc-900">
             Route
           </Link>
         </div>
 
-        <div className="bg-zinc-900 rounded-2xl border border-zinc-800 p-8">
-          <h1 className="text-xl font-bold text-white mb-1">Sign in</h1>
-          <p className="text-sm text-zinc-400 mb-6">
+        <div className="bg-white rounded-2xl border border-zinc-200 p-8 shadow-sm">
+          <h1 className="text-xl font-bold text-zinc-900 mb-1">Sign in</h1>
+          <p className="text-sm text-zinc-500 mb-6">
             Enter your API key to access your dashboard.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+              <label className="block text-sm font-medium text-zinc-700 mb-1.5">
                 API Key
               </label>
               <input
@@ -70,12 +68,12 @@ export default function SigninPage() {
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="route_..."
-                className="w-full px-3 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white font-mono placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500/60 transition-all"
+                className="w-full px-3 py-2.5 border border-zinc-200 rounded-xl text-sm text-zinc-900 font-mono placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
               />
             </div>
 
             {error && (
-              <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+              <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
                 {error}
               </p>
             )}
@@ -83,15 +81,15 @@ export default function SigninPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-4 py-3 bg-emerald-500 text-zinc-950 text-sm font-semibold rounded-xl hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98]"
+              className="w-full px-4 py-3 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] shadow-sm"
             >
               {loading ? "Verifying..." : "Sign in"}
             </button>
           </form>
 
-          <p className="text-xs text-zinc-600 text-center mt-5">
+          <p className="text-xs text-zinc-400 text-center mt-5">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+            <Link href="/signup" className="text-emerald-600 hover:text-emerald-700 font-medium transition-colors">
               Create one
             </Link>
           </p>

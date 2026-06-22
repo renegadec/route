@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
+import Link from "next/link";
 
 interface Invoice {
   id: string;
@@ -82,23 +83,23 @@ export default function CheckoutPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
-        <div className="animate-pulse text-sm text-zinc-500">Loading...</div>
+      <div className="min-h-screen bg-zinc-50 flex items-center justify-center">
+        <div className="animate-pulse text-sm text-zinc-400">Loading...</div>
       </div>
     );
   }
 
   if (error && !invoice) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-zinc-50 flex items-center justify-center px-4">
         <div className="text-center">
-          <div className="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4">
-            <svg className="w-5 h-5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
+            <svg className="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </div>
-          <h1 className="text-lg font-semibold text-white mb-1">Error</h1>
-          <p className="text-sm text-zinc-400">{error}</p>
+          <h1 className="text-lg font-semibold text-zinc-900 mb-1">Error</h1>
+          <p className="text-sm text-zinc-500">{error}</p>
         </div>
       </div>
     );
@@ -109,52 +110,55 @@ export default function CheckoutPage() {
   const isComplete = invoice.status === "confirmed" || invoice.status === "settled";
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-zinc-50 flex items-center justify-center px-4">
       <div className="max-w-sm w-full">
-        {/* Brand */}
         <div className="text-center mb-8">
-          <span className="text-lg font-semibold tracking-tight text-white">Route</span>
+          <Link href="/" className="text-lg font-semibold tracking-tight text-zinc-900">
+            Route
+          </Link>
         </div>
 
-        <div className="bg-zinc-900 rounded-2xl border border-zinc-800 p-6">
+        <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm">
           {isComplete ? (
             <div className="text-center py-6">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-500/10 rounded-full mb-4">
-                <svg className="w-7 h-7 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-50 rounded-full mb-4">
+                <svg className="w-7 h-7 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="text-xl font-bold text-white mb-1">Payment confirmed</h2>
-              <p className="text-sm text-zinc-400">Transaction is being processed.</p>
+              <h2 className="text-xl font-bold text-zinc-900 mb-1">Payment confirmed</h2>
+              <p className="text-sm text-zinc-500">Transaction is being processed.</p>
             </div>
           ) : (
             <>
               <div className="text-center mb-6">
                 {invoice.description && (
-                  <p className="text-xs text-zinc-500 uppercase tracking-[0.12em] mb-2">
+                  <p className="text-xs text-zinc-400 uppercase tracking-[0.12em] mb-2">
                     {invoice.description}
                   </p>
                 )}
-                <p className="text-5xl font-bold tracking-tight text-white">
+                <p className="text-5xl font-bold tracking-tight text-zinc-900">
                   ${invoice.amount.toFixed(2)}
                 </p>
-                <p className="text-sm text-zinc-500 mt-1 font-mono">{invoice.token} · Polygon</p>
+                <p className="text-sm text-zinc-400 mt-1">Payment via Route</p>
               </div>
 
               <button
                 onClick={handlePayment}
                 disabled={paying}
-                className="w-full py-3.5 bg-emerald-500 text-zinc-950 rounded-xl text-sm font-semibold hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98]"
+                className="w-full py-3.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] shadow-sm"
               >
-                {paying ? "Connecting wallet..." : "Pay with crypto"}
+                {paying ? "Processing..." : "Pay now"}
               </button>
 
               {error && (
-                <p className="text-xs text-red-400 text-center mt-3">{error}</p>
+                <p className="text-xs text-red-600 text-center mt-3 bg-red-50 rounded-lg px-3 py-2 border border-red-200">
+                  {error}
+                </p>
               )}
 
-              <p className="text-xs text-zinc-600 text-center mt-4">
-                Secured on Polygon · Gas sponsored by Route
+              <p className="text-xs text-zinc-400 text-center mt-4">
+                Secured payment via Route
               </p>
             </>
           )}
