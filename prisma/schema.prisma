@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Merchant {
+  id            String      @id @default(cuid())
+  businessName  String
+  email         String      @unique
+  phone         String      @unique
+  ecoCashNumber String?
+  bankAccount   String?
+  bankName      String?
+  usdtWallet    String?
+  apiKey        String      @unique
+  apiKeyPrefix  String
+  apiKeyHash    String
+  kycStatus     String      @default("pending")
+  feePercent    Float       @default(2.0)
+  active        Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  invoices      Invoice[]
+  settlements   Settlement[]
+}
+
+model Invoice {
+  id            String      @id @default(cuid())
+  merchantId    String
+  merchant      Merchant    @relation(fields: [merchantId], references: [id])
+  amount        Float
+  amountToken   String
+  token         String      @default("USDT")
+  tokenAddress  String?
+  chainId       Int         @default(137)
+  buyerWallet   String?
+  txHash        String?
+  status        String      @default("pending")
+  facilitator   String      @default("x402")
+  description   String?
+  metadata      String?
+  paymentUrl    String?
+  expiresAt     DateTime?
+  confirmedAt   DateTime?
+  settledId     String?
+  settled       Settlement? @relation("InvoiceSettlement", fields: [settledId], references: [id])
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Settlement {
+  id            String    @id @default(cuid())
+  merchantId    String
+  merchant      Merchant  @relation(fields: [merchantId], references: [id])
+  amount        Float
+  fees          Float     @default(0)
+  netAmount     Float
+  payoutMethod  String
+  payoutRef     String?
+  status        String    @default("pending")
+  invoices      Invoice[] @relation("InvoiceSettlement")
+  createdAt     DateTime  @default(now())
+  completedAt   DateTime?
+  notes         String?
+}
+
+model FacilitatorWallet {
+  id           String   @id @default(cuid())
+  chainId      Int
+  network      String
+  address      String
+  encryptedKey String
+  balance      Float    @default(0)
+  gasBalance   Float    @default(0)
+  active       Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
+}
