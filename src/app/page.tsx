@@ -58,84 +58,80 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pt-20 pb-10">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 max-w-xl">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight" style={{ color: "var(--color-primary)" }}>
-                Run your business.{" "}
-                <span style={{ color: "var(--color-accent)" }}>We'll handle
-                the payments.</span>
-              </h1>
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 flex flex-col min-h-[calc(100vh-4rem)]">
+          {/* Top — hero text */}
+          <div className="pt-20 max-w-xl">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight" style={{ color: "var(--color-primary)" }}>
+              Run your business.{" "}
+              <span style={{ color: "var(--color-accent)" }}>We'll handle
+              the payments.</span>
+            </h1>
 
-              <p className="mt-4 text-sm md:text-base leading-relaxed" style={{ color: "var(--color-muted)" }}>
-                Accept payments from anyone, anywhere. Settle however works for you.
-              </p>
+            <p className="mt-4 text-sm md:text-base leading-relaxed" style={{ color: "var(--color-muted)" }}>
+              Accept payments from anyone, anywhere. Settle however works for you.
+            </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-all active:scale-[0.97] shadow-lg"
-                  style={{ backgroundColor: "var(--color-primary)" }}
-                >
-                  Get started for free
-                  <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <a
-                  href="#how-it-works"
-                  className="inline-flex items-center px-4 py-2.5 text-sm font-medium rounded-xl transition-colors"
-                  style={{ border: "1px solid var(--color-border)", color: "var(--color-muted)" }}
-                >
-                  How it works
-                </a>
-              </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/signup"
+                className="inline-flex items-center px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-all active:scale-[0.97] shadow-lg"
+                style={{ backgroundColor: "var(--color-primary)" }}
+              >
+                Get started for free
+                <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center px-4 py-2.5 text-sm font-medium rounded-xl transition-colors"
+                style={{ border: "1px solid var(--color-border)", color: "var(--color-muted)" }}
+              >
+                How it works
+              </a>
             </div>
+          </div>
 
-            {/* Right — visual */}
-            <div className="lg:col-span-4 lg:col-start-9 max-lg:mt-10">
-              <div className="relative">
-                {/* Decorative floating card */}
-                <div className="relative animate-[floatUp_4s_ease-in-out_infinite]" style={{ filter: "contrast(0.75) saturate(0.85)" }}>
-                  {/* Card backdrop glow */}
-                  <div className="absolute inset-0 rounded-2xl blur-xl opacity-20" style={{ backgroundColor: "var(--color-primary)" }} />
+          {/* Bottom — card visual */}
+          <div className="flex-1 flex items-center justify-center">
+            <div className="relative animate-[floatUp_4s_ease-in-out_infinite]" style={{ filter: "contrast(0.75) saturate(0.85)" }}>
+              {/* Card backdrop glow */}
+              <div className="absolute inset-0 rounded-2xl blur-xl opacity-25" style={{ backgroundColor: "var(--color-primary)" }} />
 
-                  {/* Card face */}
-                  <div
-                    className="relative rounded-2xl p-6 shadow-xl overflow-hidden"
-                    style={{
-                      background: "linear-gradient(145deg, #1b1b3a 0%, #2d2d5a 50%, #1b1b3a 100%)",
-                      width: "280px",
-                      height: "170px",
-                    }}
-                  >
-                    {/* Subtle shine */}
-                    <div
-                      className="absolute inset-0 opacity-[0.04]"
-                      style={{
-                        background: "linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.8) 50%, transparent 60%)",
-                      }}
-                    />
+              {/* Card face */}
+              <div
+                className="relative rounded-2xl p-6 shadow-xl overflow-hidden"
+                style={{
+                  background: "linear-gradient(145deg, #1b1b3a 0%, #2d2d5a 50%, #1b1b3a 100%)",
+                  width: "300px",
+                  height: "180px",
+                }}
+              >
+                {/* Subtle shine */}
+                <div
+                  className="absolute inset-0 opacity-[0.04]"
+                  style={{
+                    background: "linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.8) 50%, transparent 60%)",
+                  }}
+                />
 
-                    {/* Brand */}
-                    <div className="relative z-10 flex flex-col justify-between h-full">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold tracking-tight text-white/90">Route</span>
-                        <div className="flex gap-1">
-                          <span className="w-5 h-3.5 rounded-sm" style={{ backgroundColor: "var(--color-accent)" }} />
-                        </div>
-                      </div>
+                {/* Brand */}
+                <div className="relative z-10 flex flex-col justify-between h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold tracking-tight text-white/90">Route</span>
+                    <div className="flex gap-1">
+                      <span className="w-5 h-3.5 rounded-sm" style={{ backgroundColor: "var(--color-accent)" }} />
+                    </div>
+                  </div>
 
+                  <div>
+                    <p className="text-lg tracking-[0.15em] font-mono text-white/60">****  ****  ****  4242</p>
+                    <div className="flex items-center justify-between mt-2">
                       <div>
-                        <p className="text-lg tracking-[0.15em] font-mono text-white/60">****  ****  ****  4242</p>
-                        <div className="flex items-center justify-between mt-2">
-                          <div>
-                            <p className="text-[8px] uppercase tracking-wider text-white/40">Valid thru</p>
-                            <p className="text-xs font-mono text-white/70">12/28</p>
-                          </div>
-                          <p className="text-xs font-mono text-white/50">ZW</p>
-                        </div>
+                        <p className="text-[8px] uppercase tracking-wider text-white/40">Valid thru</p>
+                        <p className="text-xs font-mono text-white/70">12/28</p>
                       </div>
+                      <p className="text-xs font-mono text-white/50">ZW</p>
                     </div>
                   </div>
                 </div>
