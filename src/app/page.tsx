@@ -39,25 +39,23 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-28">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 max-w-xl">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight" style={{ color: "var(--color-primary)" }}>
+        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-20 pb-24">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 max-w-xl">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight" style={{ color: "var(--color-primary)" }}>
                 Run your business.{" "}
-                <span style={{ color: "var(--color-primary-light)" }}>We'll handle
+                <span style={{ color: "var(--color-accent)" }}>We'll handle
                 the payments.</span>
               </h1>
 
-              <p className="mt-6 text-base md:text-lg leading-relaxed max-w-[50ch]" style={{ color: "var(--color-muted)" }}>
-                Route helps African businesses accept payments from anyone, anywhere.
-                Settle in EcoCash, bank transfer, or USD — however works for you.
-                You focus on your business. We make sure you get paid.
+              <p className="mt-4 text-sm md:text-base leading-relaxed" style={{ color: "var(--color-muted)" }}>
+                Accept payments from anyone, anywhere. Settle however works for you.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/signup"
-                  className="inline-flex items-center px-6 py-3 text-white text-sm font-semibold rounded-xl transition-all active:scale-[0.97] shadow-lg"
+                  className="inline-flex items-center px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-all active:scale-[0.97] shadow-lg"
                   style={{ backgroundColor: "var(--color-primary)" }}
                 >
                   Get started for free
@@ -67,7 +65,7 @@ export default function HomePage() {
                 </Link>
                 <a
                   href="#how-it-works"
-                  className="inline-flex items-center px-5 py-3 text-sm font-medium rounded-xl transition-colors"
+                  className="inline-flex items-center px-4 py-2.5 text-sm font-medium rounded-xl transition-colors"
                   style={{ border: "1px solid var(--color-border)", color: "var(--color-muted)" }}
                 >
                   How it works
@@ -76,41 +74,41 @@ export default function HomePage() {
             </div>
 
             {/* Right — visual */}
-            <div className="lg:col-span-5 lg:col-start-8 max-lg:mt-12">
-              <div className="rounded-2xl p-6 space-y-4 shadow-sm" style={{ backgroundColor: "var(--color-bg-alt)", border: "1px solid var(--color-border)" }}>
-                <div className="bg-white rounded-xl p-4" style={{ border: "1px solid var(--color-border)" }}>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.15em]" style={{ color: "var(--color-muted)" }}>
+            <div className="lg:col-span-4 lg:col-start-9 max-lg:mt-10">
+              <div className="rounded-xl p-4 space-y-3 shadow-sm" style={{ backgroundColor: "var(--color-bg-alt)", border: "1px solid var(--color-border)" }}>
+                <div className="bg-white rounded-lg p-3" style={{ border: "1px solid var(--color-border)" }}>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-medium uppercase tracking-[0.15em]" style={{ color: "var(--color-muted)" }}>
                       Payment
                     </span>
-                    <span className="text-[11px] font-medium text-amber-500 uppercase tracking-[0.1em]">
+                    <span className="text-[10px] font-medium uppercase tracking-[0.1em]" style={{ color: "var(--color-accent)" }}>
                       Processing
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-2xl font-bold tracking-tight" style={{ color: "var(--color-primary)" }}>$20.00</span>
-                    <span className="text-[11px] font-mono" style={{ color: "var(--color-muted)" }}>Invoice #0042</span>
+                    <span className="text-xl font-bold tracking-tight" style={{ color: "var(--color-primary)" }}>$20.00</span>
+                    <span className="text-[10px] font-mono" style={{ color: "var(--color-muted)" }}>Inv #0042</span>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-xl p-4" style={{ border: "1px solid var(--color-border)" }}>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.15em]" style={{ color: "var(--color-muted)" }}>
+                <div className="bg-white rounded-lg p-3" style={{ border: "1px solid var(--color-border)" }}>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-medium uppercase tracking-[0.15em]" style={{ color: "var(--color-muted)" }}>
                       Payment
                     </span>
-                    <span className="text-[11px] font-medium uppercase tracking-[0.1em]" style={{ color: "#1b1b3a" }}>
+                    <span className="text-[10px] font-medium uppercase tracking-[0.1em]" style={{ color: "var(--color-primary)" }}>
                       Confirmed
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-2xl font-bold tracking-tight" style={{ color: "var(--color-primary)" }}>$150.00</span>
-                    <span className="text-[11px] font-mono" style={{ color: "var(--color-muted)" }}>Invoice #0039</span>
+                    <span className="text-xl font-bold tracking-tight" style={{ color: "var(--color-primary)" }}>$150.00</span>
+                    <span className="text-[10px] font-mono" style={{ color: "var(--color-muted)" }}>Inv #0039</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex items-center gap-1.5 pt-1">
                   <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: "var(--color-primary)" }} />
-                  <span className="text-xs" style={{ color: "var(--color-muted)" }}>All systems operational</span>
+                  <span className="text-[11px]" style={{ color: "var(--color-muted)" }}>All systems operational</span>
                 </div>
               </div>
             </div>
@@ -221,8 +219,6 @@ export default function HomePage() {
             </h2>
             <p className="mb-8 text-base" style={{ color: "var(--color-muted)" }}>
               Your first merchant account is free. No bank account required.
-              Just a phone number and something to sell.<br />
-              You run your business. We make sure you get paid.
             </p>
             <Link
               href="/signup"
