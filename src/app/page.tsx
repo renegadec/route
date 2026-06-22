@@ -28,7 +28,7 @@ export default function HomePage() {
       </nav>
 
       {/* ─────── HERO (full viewport) ─────── */}
-      <section className="relative bg-white overflow-hidden min-h-screen flex items-center">
+      <section className="relative bg-white overflow-hidden min-h-screen">
         {/* Ambient depth layers */}
         <div className="absolute inset-0 pointer-events-none select-none">
           {/* Primary glow */}
@@ -58,7 +58,7 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 py-20">
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pt-20 pb-10">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 max-w-xl">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight" style={{ color: "var(--color-primary)" }}>
@@ -132,6 +132,14 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce" style={{ color: "var(--color-muted)" }}>
+          <span className="text-[10px] font-medium uppercase tracking-[0.2em]">Scroll</span>
+          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
         </div>
       </section>
 
