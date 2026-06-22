@@ -20,6 +20,12 @@
   --color-muted: #8b8ca7;
 }
 
+/* Float animation for hero card */
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;

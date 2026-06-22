@@ -94,40 +94,50 @@ export default function HomePage() {
 
             {/* Right — visual */}
             <div className="lg:col-span-4 lg:col-start-9 max-lg:mt-10">
-              <div className="rounded-xl p-4 space-y-3 shadow-sm" style={{ backgroundColor: "var(--color-bg-alt)", border: "1px solid var(--color-border)" }}>
-                <div className="bg-white rounded-lg p-3" style={{ border: "1px solid var(--color-border)" }}>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-medium uppercase tracking-[0.15em]" style={{ color: "var(--color-muted)" }}>
-                      Payment
-                    </span>
-                    <span className="text-[10px] font-medium uppercase tracking-[0.1em]" style={{ color: "var(--color-accent)" }}>
-                      Processing
-                    </span>
-                  </div>
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-xl font-bold tracking-tight" style={{ color: "var(--color-primary)" }}>$20.00</span>
-                    <span className="text-[10px] font-mono" style={{ color: "var(--color-muted)" }}>Inv #0042</span>
-                  </div>
-                </div>
+              <div className="relative">
+                {/* Decorative floating card */}
+                <div className="relative animate-[floatUp_4s_ease-in-out_infinite]" style={{ filter: "contrast(0.75) saturate(0.85)" }}>
+                  {/* Card backdrop glow */}
+                  <div className="absolute inset-0 rounded-2xl blur-xl opacity-20" style={{ backgroundColor: "var(--color-primary)" }} />
 
-                <div className="bg-white rounded-lg p-3" style={{ border: "1px solid var(--color-border)" }}>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-medium uppercase tracking-[0.15em]" style={{ color: "var(--color-muted)" }}>
-                      Payment
-                    </span>
-                    <span className="text-[10px] font-medium uppercase tracking-[0.1em]" style={{ color: "var(--color-primary)" }}>
-                      Confirmed
-                    </span>
-                  </div>
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-xl font-bold tracking-tight" style={{ color: "var(--color-primary)" }}>$150.00</span>
-                    <span className="text-[10px] font-mono" style={{ color: "var(--color-muted)" }}>Inv #0039</span>
-                  </div>
-                </div>
+                  {/* Card face */}
+                  <div
+                    className="relative rounded-2xl p-6 shadow-xl overflow-hidden"
+                    style={{
+                      background: "linear-gradient(145deg, #1b1b3a 0%, #2d2d5a 50%, #1b1b3a 100%)",
+                      width: "280px",
+                      height: "170px",
+                    }}
+                  >
+                    {/* Subtle shine */}
+                    <div
+                      className="absolute inset-0 opacity-[0.04]"
+                      style={{
+                        background: "linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.8) 50%, transparent 60%)",
+                      }}
+                    />
 
-                <div className="flex items-center gap-1.5 pt-1">
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: "var(--color-primary)" }} />
-                  <span className="text-[11px]" style={{ color: "var(--color-muted)" }}>All systems operational</span>
+                    {/* Brand */}
+                    <div className="relative z-10 flex flex-col justify-between h-full">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold tracking-tight text-white/90">Route</span>
+                        <div className="flex gap-1">
+                          <span className="w-5 h-3.5 rounded-sm" style={{ backgroundColor: "var(--color-accent)" }} />
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="text-lg tracking-[0.15em] font-mono text-white/60">****  ****  ****  4242</p>
+                        <div className="flex items-center justify-between mt-2">
+                          <div>
+                            <p className="text-[8px] uppercase tracking-wider text-white/40">Valid thru</p>
+                            <p className="text-xs font-mono text-white/70">12/28</p>
+                          </div>
+                          <p className="text-xs font-mono text-white/50">ZW</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
