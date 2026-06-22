@@ -83,23 +83,23 @@ export default function CheckoutPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-zinc-50 flex items-center justify-center">
-        <div className="animate-pulse text-sm text-zinc-400">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "var(--color-bg-alt)" }}>
+        <div className="animate-pulse text-sm" style={{ color: "var(--color-muted)" }}>Loading...</div>
       </div>
     );
   }
 
   if (error && !invoice) {
     return (
-      <div className="min-h-screen bg-zinc-50 flex items-center justify-center px-4">
+      <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: "var(--color-bg-alt)" }}>
         <div className="text-center">
-          <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
-            <svg className="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: "#fef2f2" }}>
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ color: "#b91c1c" }}>
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </div>
-          <h1 className="text-lg font-semibold text-zinc-900 mb-1">Error</h1>
-          <p className="text-sm text-zinc-500">{error}</p>
+          <h1 className="text-lg font-semibold mb-1" style={{ color: "var(--color-primary)" }}>Error</h1>
+          <p className="text-sm" style={{ color: "var(--color-muted)" }}>{error}</p>
         </div>
       </div>
     );
@@ -110,54 +110,55 @@ export default function CheckoutPage() {
   const isComplete = invoice.status === "confirmed" || invoice.status === "settled";
 
   return (
-    <div className="min-h-screen bg-zinc-50 flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: "var(--color-bg-alt)" }}>
       <div className="max-w-sm w-full">
         <div className="text-center mb-8">
-          <Link href="/" className="text-lg font-semibold tracking-tight text-zinc-900">
+          <Link href="/" className="text-lg font-semibold tracking-tight" style={{ color: "var(--color-primary)" }}>
             Route
           </Link>
         </div>
 
-        <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm">
+        <div className="bg-white rounded-2xl p-6 shadow-sm" style={{ border: "1px solid var(--color-border)" }}>
           {isComplete ? (
             <div className="text-center py-6">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-50 rounded-full mb-4">
-                <svg className="w-7 h-7 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4" style={{ backgroundColor: "var(--color-primary-bg)" }}>
+                <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ color: "var(--color-primary)" }}>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="text-xl font-bold text-zinc-900 mb-1">Payment confirmed</h2>
-              <p className="text-sm text-zinc-500">Transaction is being processed.</p>
+              <h2 className="text-xl font-bold mb-1" style={{ color: "var(--color-primary)" }}>Payment confirmed</h2>
+              <p className="text-sm" style={{ color: "var(--color-muted)" }}>Transaction is being processed.</p>
             </div>
           ) : (
             <>
               <div className="text-center mb-6">
                 {invoice.description && (
-                  <p className="text-xs text-zinc-400 uppercase tracking-[0.12em] mb-2">
+                  <p className="text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "var(--color-muted)" }}>
                     {invoice.description}
                   </p>
                 )}
-                <p className="text-5xl font-bold tracking-tight text-zinc-900">
+                <p className="text-5xl font-bold tracking-tight" style={{ color: "var(--color-primary)" }}>
                   ${invoice.amount.toFixed(2)}
                 </p>
-                <p className="text-sm text-zinc-400 mt-1">Payment via Route</p>
+                <p className="text-sm mt-1" style={{ color: "var(--color-muted)" }}>Payment via Route</p>
               </div>
 
               <button
                 onClick={handlePayment}
                 disabled={paying}
-                className="w-full py-3.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] shadow-sm"
+                className="w-full py-3.5 text-white rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] shadow-sm"
+                style={{ backgroundColor: "var(--color-primary)" }}
               >
                 {paying ? "Processing..." : "Pay now"}
               </button>
 
               {error && (
-                <p className="text-xs text-red-600 text-center mt-3 bg-red-50 rounded-lg px-3 py-2 border border-red-200">
+                <p className="text-xs text-center mt-3 rounded-lg px-3 py-2" style={{ color: "#b91c1c", backgroundColor: "#fef2f2", border: "1px solid #fecaca" }}>
                   {error}
                 </p>
               )}
 
-              <p className="text-xs text-zinc-400 text-center mt-4">
+              <p className="text-xs text-center mt-4" style={{ color: "var(--color-muted)" }}>
                 Secured payment via Route
               </p>
             </>

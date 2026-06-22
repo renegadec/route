@@ -40,15 +40,16 @@ export default function DashboardPage() {
   if (!apiKey) {
     return (
       <div className="text-center py-24">
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 mb-3">
+        <h1 className="text-2xl font-bold tracking-tight mb-3" style={{ color: "var(--color-primary)" }}>
           Welcome to Route
         </h1>
-        <p className="text-sm text-zinc-500 mb-8 max-w-sm mx-auto">
+        <p className="text-sm mb-8 max-w-sm mx-auto" style={{ color: "var(--color-muted)" }}>
           Your API key is not configured. Set it up in Settings to get started.
         </p>
         <a
           href="/dashboard/settings"
-          className="inline-flex items-center px-4 py-2 bg-zinc-900 text-white text-sm font-medium rounded-lg hover:bg-zinc-800 transition-colors"
+          className="inline-flex items-center px-4 py-2 text-white text-sm font-medium rounded-lg transition-colors"
+          style={{ backgroundColor: "var(--color-primary)" }}
         >
           Go to Settings
         </a>
@@ -60,9 +61,9 @@ export default function DashboardPage() {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="bg-white rounded-xl border border-zinc-100 p-5 animate-pulse">
-            <div className="h-3 w-16 bg-zinc-100 rounded mb-3" />
-            <div className="h-7 w-24 bg-zinc-100 rounded" />
+          <div key={i} className="bg-white rounded-xl p-5 animate-pulse" style={{ border: "1px solid var(--color-border)" }}>
+            <div className="h-3 w-16 rounded mb-3" style={{ backgroundColor: "var(--color-border)" }} />
+            <div className="h-7 w-24 rounded" style={{ backgroundColor: "var(--color-border)" }} />
           </div>
         ))}
       </div>
@@ -71,32 +72,17 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold tracking-tight text-zinc-900 mb-6">
+      <h1 className="text-xl font-semibold tracking-tight mb-6" style={{ color: "var(--color-primary)" }}>
         Dashboard
       </h1>
 
       {stats && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <StatCard
-            label="Total Invoices"
-            value={stats.totalInvoices.toString()}
-          />
-          <StatCard
-            label="Pending"
-            value={stats.pendingInvoices.toString()}
-          />
-          <StatCard
-            label="Confirmed"
-            value={stats.confirmedInvoices.toString()}
-          />
-          <StatCard
-            label="Volume (Total)"
-            value={`$${stats.totalVolume.toFixed(2)}`}
-          />
-          <StatCard
-            label="Volume (Settled)"
-            value={`$${stats.settledVolume.toFixed(2)}`}
-          />
+          <StatCard label="Total Invoices" value={stats.totalInvoices.toString()} />
+          <StatCard label="Pending" value={stats.pendingInvoices.toString()} />
+          <StatCard label="Confirmed" value={stats.confirmedInvoices.toString()} />
+          <StatCard label="Volume (Total)" value={`$${stats.totalVolume.toFixed(2)}`} />
+          <StatCard label="Volume (Settled)" value={`$${stats.settledVolume.toFixed(2)}`} />
         </div>
       )}
     </div>
@@ -105,11 +91,11 @@ export default function DashboardPage() {
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-white rounded-xl border border-zinc-100 p-5">
-      <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1">
+    <div className="bg-white rounded-xl p-5" style={{ border: "1px solid var(--color-border)" }}>
+      <p className="text-xs font-medium uppercase tracking-wider mb-1" style={{ color: "var(--color-muted)" }}>
         {label}
       </p>
-      <p className="text-2xl font-bold tracking-tight text-zinc-900">
+      <p className="text-2xl font-bold tracking-tight" style={{ color: "var(--color-primary)" }}>
         {value}
       </p>
     </div>

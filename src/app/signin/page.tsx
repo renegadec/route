@@ -25,13 +25,8 @@ export default function SigninPage() {
         headers: { Authorization: `Bearer ${key}` },
       });
 
-      if (res.status === 401) {
-        throw new Error("Invalid API key");
-      }
-
-      if (!res.ok) {
-        throw new Error("Could not verify key");
-      }
+      if (res.status === 401) throw new Error("Invalid API key");
+      if (!res.ok) throw new Error("Could not verify key");
 
       localStorage.setItem("route_api_key", key);
       window.location.href = "/dashboard";
@@ -43,23 +38,23 @@ export default function SigninPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: "var(--color-bg-alt)" }}>
       <div className="max-w-sm w-full">
         <div className="text-center mb-8">
-          <Link href="/" className="text-lg font-semibold tracking-tight text-zinc-900">
+          <Link href="/" className="text-lg font-semibold tracking-tight" style={{ color: "var(--color-primary)" }}>
             Route
           </Link>
         </div>
 
-        <div className="bg-white rounded-2xl border border-zinc-200 p-8 shadow-sm">
-          <h1 className="text-xl font-bold text-zinc-900 mb-1">Sign in</h1>
-          <p className="text-sm text-zinc-500 mb-6">
+        <div className="bg-white rounded-2xl p-8 shadow-sm" style={{ border: "1px solid var(--color-border)" }}>
+          <h1 className="text-xl font-bold mb-1" style={{ color: "var(--color-primary)" }}>Log in</h1>
+          <p className="text-sm mb-6" style={{ color: "var(--color-muted)" }}>
             Enter your API key to access your dashboard.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-zinc-700 mb-1.5">
+              <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--color-primary)" }}>
                 API Key
               </label>
               <input
@@ -68,12 +63,13 @@ export default function SigninPage() {
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="route_..."
-                className="w-full px-3 py-2.5 border border-zinc-200 rounded-xl text-sm text-zinc-900 font-mono placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                className="w-full px-3 py-2.5 rounded-xl text-sm font-mono placeholder-zinc-400 focus:outline-none focus:ring-2 transition-all"
+                style={{ border: "1px solid var(--color-border)", color: "var(--color-primary)", backgroundColor: "white" }}
               />
             </div>
 
             {error && (
-              <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+              <p className="text-xs rounded-lg px-3 py-2" style={{ color: "#b91c1c", backgroundColor: "#fef2f2", border: "1px solid #fecaca" }}>
                 {error}
               </p>
             )}
@@ -81,15 +77,16 @@ export default function SigninPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-4 py-3 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] shadow-sm"
+              className="w-full px-4 py-3 text-white text-sm font-semibold rounded-xl disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.98] shadow-sm"
+              style={{ backgroundColor: "var(--color-primary)" }}
             >
-              {loading ? "Verifying..." : "Sign in"}
+              {loading ? "Verifying..." : "Log in"}
             </button>
           </form>
 
-          <p className="text-xs text-zinc-400 text-center mt-5">
+          <p className="text-xs text-center mt-5" style={{ color: "var(--color-muted)" }}>
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-emerald-600 hover:text-emerald-700 font-medium transition-colors">
+            <Link href="/signup" className="font-medium transition-colors" style={{ color: "var(--color-primary-light)" }}>
               Create one
             </Link>
           </p>

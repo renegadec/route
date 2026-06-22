@@ -43,10 +43,10 @@ export default function InvoicesPage() {
   if (loading) {
     return (
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-zinc-900 mb-6">
+        <h1 className="text-xl font-semibold tracking-tight mb-6" style={{ color: "var(--color-primary)" }}>
           Invoices
         </h1>
-        <div className="bg-white rounded-xl border border-zinc-100 p-8 text-center text-sm text-zinc-400">
+        <div className="bg-white rounded-xl p-8 text-center text-sm" style={{ border: "1px solid var(--color-border)", color: "var(--color-muted)" }}>
           Loading...
         </div>
       </div>
@@ -55,48 +55,48 @@ export default function InvoicesPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold tracking-tight text-zinc-900 mb-6">
+      <h1 className="text-xl font-semibold tracking-tight mb-6" style={{ color: "var(--color-primary)" }}>
         Invoices
       </h1>
 
       {invoices.length === 0 ? (
-        <div className="bg-white rounded-xl border border-zinc-100 p-12 text-center">
-          <p className="text-sm text-zinc-400">No invoices yet.</p>
-          <p className="text-xs text-zinc-300 mt-1">
+        <div className="bg-white rounded-xl p-12 text-center" style={{ border: "1px solid var(--color-border)" }}>
+          <p className="text-sm" style={{ color: "var(--color-muted)" }}>No invoices yet.</p>
+          <p className="text-xs mt-1" style={{ color: "#c0c0cc" }}>
             Create one via the API to see it here.
           </p>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-zinc-100 overflow-hidden">
+        <div className="bg-white rounded-xl overflow-hidden" style={{ border: "1px solid var(--color-border)" }}>
           <table className="min-w-full">
             <thead>
-              <tr className="border-b border-zinc-100">
-                <th className="px-5 py-3 text-left text-xs font-medium text-zinc-400 uppercase tracking-wider">
+              <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
+                <th className="px-5 py-3 text-left text-xs font-medium uppercase tracking-wider" style={{ color: "var(--color-muted)" }}>
                   Invoice
                 </th>
-                <th className="px-5 py-3 text-left text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                <th className="px-5 py-3 text-left text-xs font-medium uppercase tracking-wider" style={{ color: "var(--color-muted)" }}>
                   Amount
                 </th>
-                <th className="px-5 py-3 text-left text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                <th className="px-5 py-3 text-left text-xs font-medium uppercase tracking-wider" style={{ color: "var(--color-muted)" }}>
                   Status
                 </th>
-                <th className="px-5 py-3 text-left text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                <th className="px-5 py-3 text-left text-xs font-medium uppercase tracking-wider" style={{ color: "var(--color-muted)" }}>
                   Date
                 </th>
-                <th className="px-5 py-3 text-left text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                <th className="px-5 py-3 text-left text-xs font-medium uppercase tracking-wider" style={{ color: "var(--color-muted)" }}>
                   Transaction
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-50">
+            <tbody className="divide-y" style={{ borderColor: "var(--color-border)" }}>
               {invoices.map((inv) => (
                 <tr key={inv.id} className="hover:bg-zinc-50 transition-colors">
-                  <td className="px-5 py-4 text-sm font-mono text-zinc-800">
+                  <td className="px-5 py-4 text-sm font-mono" style={{ color: "var(--color-primary)" }}>
                     {inv.id.slice(0, 10)}
                   </td>
-                  <td className="px-5 py-4 text-sm font-medium text-zinc-900">
+                  <td className="px-5 py-4 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
                     ${inv.amount.toFixed(2)}{" "}
-                    <span className="text-zinc-400 font-normal">{inv.token}</span>
+                    <span style={{ color: "var(--color-muted)" }} className="font-normal">{inv.token}</span>
                   </td>
                   <td className="px-5 py-4">
                     <span
@@ -107,13 +107,13 @@ export default function InvoicesPage() {
                       {inv.status}
                     </span>
                   </td>
-                  <td className="px-5 py-4 text-sm text-zinc-500">
+                  <td className="px-5 py-4 text-sm" style={{ color: "var(--color-muted)" }}>
                     {new Date(inv.createdAt).toLocaleDateString("en-ZW", {
                       month: "short",
                       day: "numeric",
                     })}
                   </td>
-                  <td className="px-5 py-4 text-sm font-mono text-zinc-300 max-w-[160px] truncate">
+                  <td className="px-5 py-4 text-sm font-mono max-w-[160px] truncate" style={{ color: "#c0c0cc" }}>
                     {inv.txHash ? `${inv.txHash.slice(0, 12)}...` : "—"}
                   </td>
                 </tr>

@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { GeistSans, GeistMono } from "geist/font";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Route — Accept crypto payments in Zimbabwe",
+  title: "Route — Payments for African businesses",
   description:
-    "Accept USDT payments from anywhere. Route settles you in EcoCash, bank, or USDT wallet. Built for Zimbabwe.",
+    "Accept payments from anyone, anywhere. Settle in EcoCash, bank transfer, or USD. Built for African businesses.",
 };
 
 export default function RootLayout({
@@ -14,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en">
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
